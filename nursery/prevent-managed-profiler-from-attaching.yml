@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: prevent managed profiler from attaching
+    namespace: anti-analysis/anti-debugging/debugger-evasion
+    authors:
+      - "@sanidhya-codes-he"
+    description: patches the CLR option ProfAPIMaxWaitForTriggerMs in memory so .NET profilers fail to attach, as seen in ConfuserEx
+    scopes:
+      static: function
+      dynamic: unsupported  # relies on a string in the function body
+    att&ck:
+      - Defense Evasion::Debugger Evasion [T1622]
+    mbc:
+      - Anti-Behavioral Analysis::Debugger Evasion [B0002]
+    references:
+      - https://github.com/yck1509/ConfuserEx/blob/master/Confuser.Runtime/antinet/AntiManagedProfiler.cs
+  features:
+    - and:
+      - string: "ProfAPIMaxWaitForTriggerMs"
+      - api: kernel32.VirtualProtect
